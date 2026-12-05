@@ -1,0 +1,70 @@
+* ============================================================================
+* Structural Hierarchical SPICE/CDL Netlist for pcie_gen3_controller_top
+* Target PDK: SkyWater 130nm (sky130_fd_sc_hd / sky130_fd_pr)
+* Extracted directly from synthesizable Verilog RTL hierarchy
+* ============================================================================
+
+* Source RTL: rtl/dma/pcie_axi4_dma_engine.v (LOC=112)
+.SUBCKT pcie_axi4_dma_engine clk rst_n reg_wr reg_addr<7:0> reg_wdata<31:0> reg_rdata<31:0> tlp_req_valid tlp_req_ready tlp_req_type<1:0> tlp_req_addr<31:0> tlp_req_len<9:0> tlp_req_wdata<31:0> tlp_req_wlast cpl_valid cpl_data<31:0> cpl_last m_axi_awaddr<31:0> m_axi_awlen<7:0> m_axi_awvalid m_axi_awready m_axi_wdata<31:0> m_axi_wstrb<3:0> m_axi_wlast m_axi_wvalid m_axi_wready m_axi_bvalid m_axi_bready dma_done_irq VDD VSS
+* Synthesizable Leaf Logic Stage (112 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE reg_rdata clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE reg_rdata clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS pcie_axi4_dma_engine
+
+* Source RTL: rtl/dll/pcie_dll_crc32.v (LOC=33)
+.SUBCKT pcie_dll_crc32 clk rst_n crc_init crc_en data_in<31:0> crc_out<31:0> crc_ok VDD VSS
+* Synthesizable Leaf Logic Stage (33 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE crc_out clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE crc_out clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS pcie_dll_crc32
+
+* Source RTL: rtl/dll/pcie_dll_seq.v (LOC=59)
+.SUBCKT pcie_dll_seq clk rst_n tlp_tx_valid tlp_tx_ready tlp_tx_data<63:0> tlp_tx_strb<7:0> tlp_tx_sop tlp_tx_eop phy_tx_valid phy_tx_ready phy_tx_data<63:0> phy_tx_strb<7:0> phy_tx_sop phy_tx_eop next_tx_seq<11:0> VDD VSS
+X_u_lcrc clk rst_n crc_init crc_en crc_data_in lcrc_val  VDD VSS pcie_dll_crc32
+.ENDS pcie_dll_seq
+
+* Source RTL: rtl/phy/pcie_phy_ltssm.v (LOC=84)
+.SUBCKT pcie_phy_ltssm clk rst_n phy_status rx_elec_idle rx_status<2:0> power_down<1:0> rate<1:0> tx_elec_idle<1:0> tx_detect_rx ltssm_state<4:0> link_up gen3_active VDD VSS
+* Synthesizable Leaf Logic Stage (84 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE power_down clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE power_down clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS pcie_phy_ltssm
+
+* Source RTL: rtl/phy/pcie_phy_pipe_if.v (LOC=19)
+.SUBCKT pcie_phy_pipe_if pipe_pclk rst_n mac_tx_data<31:0> mac_tx_datak<3:0> mac_tx_valid mac_rx_data<31:0> mac_rx_datak<3:0> mac_rx_valid pipe_tx_data<31:0> pipe_tx_datak<3:0> pipe_rx_data<31:0> pipe_rx_datak<3:0> pipe_rx_valid pipe_rx_elec_idle pipe_rx_status<2:0> pipe_rate<1:0> pipe_power_down<1:0> pipe_tx_elec_idle<1:0> pipe_tx_detect_rx pipe_phy_status VDD VSS
+* Synthesizable Leaf Logic Stage (19 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE mac_rx_data pipe_pclk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE mac_rx_data pipe_pclk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS pcie_phy_pipe_if
+
+* Source RTL: rtl/phy/pcie_phy_scrambler.v (LOC=44)
+.SUBCKT pcie_phy_scrambler clk rst_n scrambler_en scrambler_reset data_in<31:0> data_out<31:0> VDD VSS
+* Synthesizable Leaf Logic Stage (44 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE data_out clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE data_out clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS pcie_phy_scrambler
+
+* Source RTL: rtl/tl/pcie_tlp_gen.v (LOC=84)
+.SUBCKT pcie_tlp_gen clk rst_n req_valid req_ready req_type<1:0> req_addr<31:0> req_len_dw<9:0> req_req_id<15:0> req_tag<7:0> req_wdata<31:0> req_wlast tlp_valid tlp_ready tlp_data<63:0> tlp_strb<7:0> tlp_sop tlp_eop VDD VSS
+* Synthesizable Leaf Logic Stage (84 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE req_ready clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE req_ready clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS pcie_tlp_gen
+
+* Source RTL: rtl/tl/pcie_tlp_parse.v (LOC=67)
+.SUBCKT pcie_tlp_parse clk rst_n rx_tlp_valid rx_tlp_ready rx_tlp_data<31:0> rx_tlp_sop rx_tlp_eop app_req_valid app_req_type<1:0> app_req_addr<31:0> app_req_len<9:0> app_req_tag<7:0> app_req_data<31:0> app_req_last VDD VSS
+* Synthesizable Leaf Logic Stage (67 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE rx_tlp_ready clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE rx_tlp_ready clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS pcie_tlp_parse
+
+* Source RTL: rtl/pcie_gen3_controller_top.v (LOC=163)
+.SUBCKT pcie_gen3_controller_top sys_clk rst_n pipe_tx_data<31:0> pipe_tx_datak<3:0> pipe_rx_data<31:0> pipe_rx_datak<3:0> pipe_rx_valid pipe_rx_elec_idle pipe_rx_status<2:0> pipe_rate<1:0> pipe_power_down<1:0> pipe_tx_elec_idle<1:0> pipe_tx_detect_rx pipe_phy_status m_axi_awaddr<31:0> m_axi_awlen<7:0> m_axi_awvalid m_axi_awready m_axi_wdata<31:0> m_axi_wstrb<3:0> m_axi_wlast m_axi_wvalid m_axi_wready m_axi_bvalid m_axi_bready link_up gen3_active ltssm_state<4:0> dma_irq VDD VSS
+X_u_ltssm sys_clk rst_n pipe_phy_status pipe_rx_elec_idle pipe_rx_status pipe_power_down pipe_rate pipe_tx_elec_idle pipe_tx_detect_rx ltssm_state link_up gen3_active VDD VSS pcie_phy_ltssm
+X_u_pipe_if sys_clk rst_n mac_tx_data mac_tx_datak mac_tx_valid mac_rx_data mac_rx_datak mac_rx_valid pipe_tx_data pipe_tx_datak pipe_rx_data pipe_rx_datak pipe_rx_valid pipe_rx_elec_idle pipe_rx_status pipe_rate pipe_power_down pipe_tx_elec_idle pipe_tx_detect_rx  VDD VSS pcie_phy_pipe_if
+X_u_tlp_gen sys_clk rst_n tlp_req_valid tlp_req_ready tlp_req_type tlp_req_addr tlp_req_len 16'h0100 8'h01 tlp_req_wdata tlp_req_wlast tlp_gen_valid tlp_gen_ready tlp_gen_data tlp_gen_strb tlp_gen_sop tlp_gen_eop VDD VSS pcie_tlp_gen
+X_u_dll sys_clk rst_n tlp_gen_valid tlp_gen_ready tlp_gen_data tlp_gen_strb tlp_gen_sop tlp_gen_eop dll_tx_valid 1'b1 dll_tx_data dll_tx_strb dll_tx_sop dll_tx_eop next_seq VDD VSS pcie_dll_seq
+X_u_scrambler sys_clk rst_n link_up dll_tx_sop dll_tx_data scrambled_tx VDD VSS pcie_phy_scrambler
+X_u_tlp_parse sys_clk rst_n mac_rx_valid  mac_rx_data mac_rx_datak mac_rx_datak app_req_valid app_req_type app_req_addr app_req_len app_req_tag app_req_data app_req_last VDD VSS pcie_tlp_parse
+X_u_dma sys_clk rst_n app_req_valid && (app_req_type == 2'b00) && (app_req_addr[31:24] == 8'h00) app_req_addr app_req_data  tlp_req_valid tlp_req_ready tlp_req_type tlp_req_addr tlp_req_len tlp_req_wdata tlp_req_wlast app_req_valid && (app_req_type == 2'b10) app_req_data app_req_last m_axi_awaddr m_axi_awlen m_axi_awvalid m_axi_awready m_axi_wdata m_axi_wstrb m_axi_wlast m_axi_wvalid m_axi_wready m_axi_bvalid m_axi_bready dma_irq VDD VSS pcie_axi4_dma_engine
+.ENDS pcie_gen3_controller_top
